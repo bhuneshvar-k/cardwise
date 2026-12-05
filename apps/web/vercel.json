@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm --filter @cardwise/db db:migrate && pnpm --filter @cardwise/db db:seed && pnpm build",
+  "crons": [
+    { "path": "/api/cron/import", "schedule": "0 21 * * *" },
+    { "path": "/api/cron/retention", "schedule": "0 22 * * *" }
+  ]
+}

@@ -4,8 +4,8 @@
  */
 import { curatedCards, importedCards } from '@cardwise/data';
 import { createDb, seedCatalogue } from '@cardwise/db';
+import { importCardAdvisor, runRetention } from '@cardwise/db/jobs';
 import { PgBoss } from 'pg-boss';
-import { importCardAdvisor, runRetention } from './jobs';
 
 const TZ = 'Asia/Kolkata';
 const JOBS = {
