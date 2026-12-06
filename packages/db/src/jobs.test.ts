@@ -1,12 +1,6 @@
 import { cards, curatedCards, importedCards } from '@cardwise/data';
-import {
-  getCatalogue,
-  listPendingChanges,
-  seedCatalogue,
-  syncUserData,
-  type Db,
-} from '@cardwise/db';
-import { createTestDb, createTestUser } from '@cardwise/db/testing';
+import { getCatalogue, listPendingChanges, seedCatalogue, syncUserData, type Db } from './index';
+import { createTestDb, createTestUser } from './testing';
 import { readFile } from 'node:fs/promises';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { importCardAdvisor, monthsBefore, runRetention } from './jobs';

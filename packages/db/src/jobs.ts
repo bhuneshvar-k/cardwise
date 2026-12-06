@@ -1,12 +1,9 @@
 import { SPEND_RETENTION_MONTHS } from '@cardwise/contracts';
 import { convertCardAdvisor } from '@cardwise/data';
-import {
-  applyImport,
-  purgeExpiredAuthRecords,
-  purgeOldSpends,
-  type Db,
-  type ImportStats,
-} from '@cardwise/db';
+import { purgeExpiredAuthRecords } from './account';
+import { applyImport, type ImportStats } from './catalogue';
+import { purgeOldSpends } from './sync';
+import type { Db } from './client';
 
 export const CARDADVISOR_URL = 'https://cardadvisor.in/data/cards.json';
 const USER_AGENT = 'cardwise-importer/0.1 (open data import)';

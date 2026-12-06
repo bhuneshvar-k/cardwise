@@ -9,7 +9,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  output: 'standalone',
+  // Docker images run the standalone server; Vercel builds its own output.
+  output: process.env.VERCEL ? undefined : 'standalone',
   // Trace files from the monorepo root so workspace packages land in the standalone build.
   outputFileTracingRoot: fileURLToPath(new URL('../../', import.meta.url)),
   cacheComponents: true,

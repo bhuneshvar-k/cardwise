@@ -27,6 +27,8 @@ const envSchema = z.object({
   /** Enables email + password sign-in for automated tests. Never set in production. */
   AUTH_TEST_LOGIN: z.enum(['0', '1']).default('0'),
   SENTRY_DSN: optional(z.url()),
+  /** Bearer token Vercel Cron sends to /api/cron/*. Scheduled jobs are refused without it. */
+  CRON_SECRET: optional(z.string().min(16)),
 });
 
 export type ServerEnv = z.infer<typeof envSchema>;
